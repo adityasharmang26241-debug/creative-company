@@ -1,0 +1,1562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreativeX | Digital Agency</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#08090e;
+    color:#fff;
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+
+:root{
+    --orange:#ff681f;
+    --dark:#08090e;
+    --gray:#a5a5ad;
+    --card:#13151d;
+}
+
+/* NAVBAR */
+
+header{
+    height:85px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#08090e;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid #ffffff12;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:-1.5px;
+}
+
+.logo span{
+    color:var(--orange);
+}
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#bbb;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active{
+    color:var(--orange);
+}
+
+.nav-btn{
+    background:var(--orange);
+    color:white;
+    padding:13px 24px;
+    border:none;
+    border-radius:30px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    background:white;
+    color:black;
+    transform:translateY(-3px);
+}
+
+.menu{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    min-height:650px;
+    padding:100px 7%;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    gap:40px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:var(--orange);
+    filter:blur(180px);
+    opacity:.12;
+    right:5%;
+    top:10%;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    animation:comeUp 1s ease;
+}
+
+.tag{
+    display:inline-block;
+    border:1px solid #ff681f66;
+    color:var(--orange);
+    padding:9px 17px;
+    border-radius:30px;
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom:30px;
+}
+
+.hero h1{
+    font-size:clamp(48px,7vw,85px);
+    line-height:1.04;
+    font-weight:900;
+    letter-spacing:-5px;
+}
+
+.hero h1 span{
+    color:var(--orange);
+}
+
+.hero-content p{
+    color:var(--gray);
+    font-size:16px;
+    line-height:1.8;
+    max-width:480px;
+    margin:30px 0;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn-primary{
+    background:var(--orange);
+    border:1px solid var(--orange);
+    padding:16px 27px;
+    color:white;
+    border-radius:5px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-primary:hover{
+    background:white;
+    border-color:white;
+    color:black;
+    transform:translateY(-5px);
+    box-shadow:0 10px 30px #ff681f40;
+}
+
+.btn-outline{
+    background:transparent;
+    border:1px solid #555;
+    padding:16px 27px;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-outline:hover{
+    border-color:var(--orange);
+    color:var(--orange);
+}
+
+.hero-image{
+    position:relative;
+    z-index:2;
+}
+
+.hero-image img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-radius:5px;
+    filter:brightness(.85);
+    animation:float 5s ease-in-out infinite;
+}
+
+.image-label{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    background:#08090ee0;
+    padding:15px 20px;
+    border-left:3px solid var(--orange);
+}
+
+.image-label h3{
+    font-size:15px;
+}
+
+.image-label p{
+    color:var(--gray);
+    font-size:12px;
+    margin-top:5px;
+}
+
+/* MARQUEE */
+
+.marquee{
+    overflow:hidden;
+    background:var(--orange);
+    padding:20px 0;
+    white-space:nowrap;
+    transform:rotate(-1deg) scale(1.02);
+}
+
+.marquee-track{
+    display:inline-flex;
+    animation:marquee 22s linear infinite;
+}
+
+.marquee span{
+    font-size:23px;
+    font-weight:900;
+    padding:0 30px;
+    color:#08090e;
+}
+
+/* COMMON SECTION */
+
+section:not(.hero){
+    padding:100px 7%;
+}
+
+.section-title{
+    margin-bottom:55px;
+}
+
+.section-title .tag{
+    margin-bottom:20px;
+}
+
+.section-title h2{
+    font-size:clamp(32px,5vw,55px);
+    font-weight:900;
+    letter-spacing:-2px;
+}
+
+.section-title h2 span{
+    color:var(--orange);
+}
+
+.section-title p{
+    color:var(--gray);
+    margin-top:15px;
+    line-height:1.7;
+}
+
+/* SERVICES */
+
+.services{
+    background:#0d0f15;
+}
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.service-card{
+    background:var(--card);
+    padding:35px 28px;
+    border:1px solid #ffffff12;
+    border-radius:8px;
+    transition:.4s;
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+    border-color:var(--orange);
+    background:#191923;
+}
+
+.service-icon{
+    width:55px;
+    height:55px;
+    display:grid;
+    place-items:center;
+    background:#ff681f1c;
+    color:var(--orange);
+    font-size:27px;
+    border-radius:8px;
+    margin-bottom:25px;
+}
+
+.service-card h3{
+    font-size:21px;
+    margin-bottom:15px;
+}
+
+.service-card p{
+    color:var(--gray);
+    font-size:14px;
+    line-height:1.8;
+}
+
+.service-card a{
+    display:inline-block;
+    color:var(--orange);
+    margin-top:25px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+/* PORTFOLIO */
+
+.portfolio{
+    background:#08090e;
+}
+
+.portfolio-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.filters{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.filter-btn{
+    padding:10px 17px;
+    border:1px solid #393943;
+    background:transparent;
+    color:#aaa;
+    border-radius:25px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+    background:var(--orange);
+    color:white;
+    border-color:var(--orange);
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin-top:45px;
+}
+
+.project{
+    position:relative;
+    overflow:hidden;
+    border-radius:8px;
+    background:var(--card);
+    transition:.4s;
+}
+
+.project.hide{
+    display:none;
+}
+
+.project img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    display:block;
+    transition:.5s;
+}
+
+.project:hover img{
+    transform:scale(1.07);
+    filter:brightness(.65);
+}
+
+.project-info{
+    padding:23px;
+}
+
+.project-info small{
+    color:var(--orange);
+    font-weight:700;
+}
+
+.project-info h3{
+    margin-top:10px;
+    font-size:23px;
+}
+
+.project-info p{
+    color:var(--gray);
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* STATS */
+
+.stats{
+    background:linear-gradient(120deg,#171019,#0d0f15);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    text-align:center;
+}
+
+.stat h2{
+    font-size:45px;
+    color:var(--orange);
+    font-weight:900;
+}
+
+.stat p{
+    color:var(--gray);
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* PROCESS */
+
+.process-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.process-card{
+    padding:25px;
+    background:var(--card);
+    border-top:2px solid var(--orange);
+}
+
+.process-card span{
+    color:var(--orange);
+    font-size:35px;
+    font-weight:900;
+}
+
+.process-card h3{
+    margin:20px 0 12px;
+}
+
+.process-card p{
+    color:var(--gray);
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* TESTIMONIAL */
+
+.testimonials{
+    background:#0d0f15;
+}
+
+.review-box{
+    max-width:800px;
+    margin:auto;
+    background:var(--card);
+    border:1px solid #ffffff15;
+    border-radius:10px;
+    padding:45px;
+    text-align:center;
+}
+
+.stars{
+    color:var(--orange);
+    font-size:25px;
+    letter-spacing:5px;
+}
+
+.review-text{
+    font-size:21px;
+    line-height:1.8;
+    color:#ddd;
+    margin:25px 0;
+}
+
+.review-box h3{
+    font-size:17px;
+}
+
+.review-box small{
+    display:block;
+    color:var(--gray);
+    margin-top:8px;
+}
+
+.slider-buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.slider-buttons button{
+    width:45px;
+    height:45px;
+    background:transparent;
+    color:white;
+    border:1px solid #555;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:20px;
+    transition:.3s;
+}
+
+.slider-buttons button:hover{
+    background:var(--orange);
+    border-color:var(--orange);
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+    background:
+    radial-gradient(circle at center,#ff681f20,transparent 60%),
+    #08090e;
+}
+
+.contact h2{
+    font-size:clamp(35px,6vw,65px);
+    font-weight:900;
+    letter-spacing:-2px;
+    margin-bottom:20px;
+}
+
+.contact h2 span{
+    color:var(--orange);
+}
+
+.contact p{
+    color:var(--gray);
+    margin-bottom:35px;
+    line-height:1.7;
+}
+
+/* FOOTER */
+
+footer{
+    background:#050609;
+    padding:50px 7% 25px;
+    border-top:1px solid #ffffff12;
+}
+
+.footer-top{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:35px;
+    padding-bottom:35px;
+}
+
+.footer-about{
+    max-width:350px;
+}
+
+.footer-about p{
+    color:var(--gray);
+    margin-top:15px;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.footer-links h3{
+    margin-bottom:20px;
+}
+
+.footer-links a{
+    display:block;
+    color:var(--gray);
+    text-decoration:none;
+    margin-bottom:13px;
+    font-size:14px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:var(--orange);
+}
+
+.footer-bottom{
+    border-top:1px solid #ffffff15;
+    padding-top:25px;
+    text-align:center;
+    color:#777;
+    font-size:13px;
+}
+
+/* CONTACT MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000d;
+    z-index:200;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    background:#171923;
+    padding:35px;
+    width:100%;
+    max-width:450px;
+    border:1px solid #ff681f55;
+    border-radius:10px;
+    position:relative;
+    animation:comeUp .3s ease;
+}
+
+.modal-box h2{
+    font-size:25px;
+    margin-bottom:25px;
+}
+
+.close{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:28px;
+    cursor:pointer;
+    color:#aaa;
+}
+
+.modal-box input,
+.modal-box textarea,
+.modal-box select{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    background:#08090e;
+    border:1px solid #393943;
+    border-radius:5px;
+    color:white;
+    font-family:inherit;
+    outline:none;
+}
+
+.modal-box input:focus,
+.modal-box textarea:focus{
+    border-color:var(--orange);
+}
+
+.modal-box textarea{
+    resize:vertical;
+    min-height:100px;
+}
+
+.modal-box .btn-primary{
+    width:100%;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:all .8s ease;
+}
+
+.reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes comeUp{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-12px)}
+}
+
+@keyframes marquee{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .hero{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .hero h1{
+        font-size:55px;
+    }
+
+    .service-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .process-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+
+    header{
+        height:75px;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    nav{
+        display:none;
+        position:absolute;
+        top:75px;
+        left:0;
+        width:100%;
+        padding:30px 7%;
+        background:#12141c;
+        flex-direction:column;
+        gap:25px;
+        border-bottom:1px solid #ffffff20;
+    }
+
+    nav.open{
+        display:flex;
+    }
+
+    .nav-btn{
+        display:none;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+        padding-top:90px;
+        gap:45px;
+    }
+
+    .hero h1{
+        font-size:53px;
+        letter-spacing:-3px;
+    }
+
+    .hero-image img{
+        height:300px;
+    }
+
+    section:not(.hero){
+        padding:75px 6%;
+    }
+
+    .service-grid,
+    .project-grid{
+        grid-template-columns:1fr;
+    }
+
+    .project img{
+        height:230px;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stat h2{
+        font-size:32px;
+    }
+
+    .review-box{
+        padding:25px;
+    }
+
+    .review-text{
+        font-size:17px;
+    }
+
+    .process-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact h2{
+        font-size:37px;
+    }
+
+    .footer-top{
+        flex-direction:column;
+    }
+}
+
+@media(max-width:380px){
+
+    .hero h1{
+        font-size:43px;
+    }
+
+    .hero-buttons button{
+        width:100%;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+<div class="logo">Creative<span>X.</span></div>
+
+<nav id="navbar">
+<a href="#home" class="active">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<button class="nav-btn" onclick="openModal()">
+Let's Talk ↗
+</button>
+
+<div class="menu" onclick="toggleMenu()">☰</div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="tag">✦ CREATIVE DIGITAL AGENCY</div>
+
+<h1>
+WE BUILD<br>
+<span>CREATIVE</span><br>
+DIGITAL IDEAS.
+</h1>
+
+<p>
+We transform your ideas into powerful digital
+experiences. From stunning websites to creative
+branding, we help businesses grow online.
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn-primary"
+onclick="document.getElementById('portfolio').scrollIntoView()">
+View Our Work ↗
+</button>
+
+<button class="btn-outline"
+onclick="openModal()">
+Start a Project
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000"
+alt="Modern architecture">
+
+<div class="image-label">
+<h3>CREATIVE THINKING</h3>
+<p>Modern Design. Smart Solutions.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+
+<div class="marquee-track">
+<span>DESIGN ✦ DEVELOPMENT ✦ BRANDING ✦ DIGITAL MARKETING ✦ </span>
+<span>DESIGN ✦ DEVELOPMENT ✦ BRANDING ✦ DIGITAL MARKETING ✦ </span>
+</div>
+
+</div>
+
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+<div class="section-title reveal">
+
+<div class="tag">WHAT WE DO</div>
+
+<h2>OUR CREATIVE <span>SERVICES.</span></h2>
+
+<p>We create digital experiences that make your brand stand out.</p>
+
+</div>
+
+<div class="service-grid">
+
+<div class="service-card reveal">
+<div class="service-icon">✦</div>
+<h3>UI/UX Design</h3>
+<p>Beautiful and user-friendly interfaces designed to give your customers an amazing experience.</p>
+<a href="#contact">Explore Service ↗</a>
+</div>
+
+<div class="service-card reveal">
+<div class="service-icon">⌘</div>
+<h3>Web Development</h3>
+<p>Modern, responsive and high-performance websites built with the latest technologies.</p>
+<a href="#contact">Explore Service ↗</a>
+</div>
+
+<div class="service-card reveal">
+<div class="service-icon">◈</div>
+<h3>Brand Identity</h3>
+<p>We create memorable brand identities that communicate your business values.</p>
+<a href="#contact">Explore Service ↗</a>
+</div>
+
+<div class="service-card reveal">
+<div class="service-icon">↗</div>
+<h3>Digital Marketing</h3>
+<p>Smart digital marketing strategies to increase your reach and grow your business.</p>
+<a href="#contact">Explore Service ↗</a>
+</div>
+
+<div class="service-card reveal">
+<div class="service-icon">▣</div>
+<h3>Graphic Design</h3>
+<p>Creative graphics, posters and visual content that capture attention.</p>
+<a href="#contact">Explore Service ↗</a>
+</div>
+
+<div class="service-card reveal">
+<div class="service-icon">◎</div>
+<h3>SEO Optimization</h3>
+<p>Improve your website visibility and reach more customers through search engines.</p>
+<a href="#contact">Explore Service ↗</a>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PORTFOLIO -->
+
+<section class="portfolio" id="portfolio">
+
+<div class="portfolio-heading">
+
+<div class="section-title reveal">
+<div class="tag">OUR WORK</div>
+<h2>SELECTED <span>PROJECTS.</span></h2>
+<p>A collection of our recent creative projects.</p>
+</div>
+
+<div class="filters">
+<button class="filter-btn active" onclick="filterProjects('all',this)">All</button>
+<button class="filter-btn" onclick="filterProjects('web',this)">Web Design</button>
+<button class="filter-btn" onclick="filterProjects('brand',this)">Branding</button>
+<button class="filter-btn" onclick="filterProjects('app',this)">UI/UX</button>
+</div>
+
+</div>
+
+<div class="project-grid">
+
+<div class="project reveal" data-category="web">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900" alt="Business website">
+<div class="project-info">
+<small>WEB DESIGN</small>
+<h3>Modern Workspace</h3>
+<p>Creative business website with a modern layout.</p>
+</div>
+</div>
+
+<div class="project reveal" data-category="brand">
+<img src="https://images.unsplash.com/photo-1542744095-291d1f67b221?w=900" alt="Branding project">
+<div class="project-info">
+<small>BRANDING</small>
+<h3>Creative Brand Identity</h3>
+<p>A fresh identity for a modern creative business.</p>
+</div>
+</div>
+
+<div class="project reveal" data-category="app">
+<img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=900" alt="UI UX design">
+<div class="project-info">
+<small>UI/UX DESIGN</small>
+<h3>Digital Experience</h3>
+<p>Clean and intuitive digital interface design.</p>
+</div>
+</div>
+
+<div class="project reveal" data-category="web">
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900" alt="Analytics website">
+<div class="project-info">
+<small>WEB DEVELOPMENT</small>
+<h3>Business Dashboard</h3>
+<p>A modern dashboard for digital businesses.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats" id="about">
+
+<div class="stat reveal">
+<h2 class="counter" data-target="120">0</h2>
+<p>Projects Completed</p>
+</div>
+
+<div class="stat reveal">
+<h2 class="counter" data-target="85">0</h2>
+<p>Happy Clients</p>
+</div>
+
+<div class="stat reveal">
+<h2 class="counter" data-target="12">0</h2>
+<p>Creative Experts</p>
+</div>
+
+<div class="stat reveal">
+<h2 class="counter" data-target="5">0</h2>
+<p>Years Experience</p>
+</div>
+
+</section>
+
+
+<!-- PROCESS -->
+
+<section class="process">
+
+<div class="section-title reveal">
+<div class="tag">HOW WE WORK</div>
+<h2>OUR WORK <span>PROCESS.</span></h2>
+<p>From a simple idea to a complete digital experience.</p>
+</div>
+
+<div class="process-grid">
+
+<div class="process-card reveal">
+<span>01</span>
+<h3>Discovery</h3>
+<p>We understand your ideas, goals and business requirements.</p>
+</div>
+
+<div class="process-card reveal">
+<span>02</span>
+<h3>Strategy</h3>
+<p>We create a proper plan to achieve your digital goals.</p>
+</div>
+
+<div class="process-card reveal">
+<span>03</span>
+<h3>Development</h3>
+<p>Our team turns your ideas into beautiful digital products.</p>
+</div>
+
+<div class="process-card reveal">
+<span>04</span>
+<h3>Launch</h3>
+<p>We deliver the final project and help you move forward.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TESTIMONIAL -->
+
+<section class="testimonials">
+
+<div class="section-title reveal" style="text-align:center">
+<div class="tag">CLIENT REVIEWS</div>
+<h2>WHAT CLIENTS <span>SAY.</span></h2>
+</div>
+
+<div class="review-box reveal">
+
+<div class="stars">★★★★★</div>
+
+<p class="review-text" id="reviewText">
+"CreativeX completely transformed our online presence.
+Their designs are modern, professional and beautiful."
+</p>
+
+<h3 id="reviewName">Rahul Sharma</h3>
+<small id="reviewRole">Business Owner</small>
+
+<div class="slider-buttons">
+<button onclick="changeReview(-1)">←</button>
+<button onclick="changeReview(1)">→</button>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<div class="reveal">
+
+<div class="tag">LET'S WORK TOGETHER</div>
+
+<h2>HAVE A BIG <span>IDEA?</span></h2>
+
+<p>Let's create something amazing together.<br>
+Your next big digital project starts here.</p>
+
+<button class="btn-primary" onclick="openModal()">
+Start Your Project ↗
+</button>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-top">
+
+<div class="footer-about">
+<div class="logo">Creative<span>X.</span></div>
+<p>We build creative digital experiences that help businesses grow and make a difference.</p>
+</div>
+
+<div class="footer-links">
+<h3>Quick Links</h3>
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+</div>
+
+<div class="footer-links">
+<h3>Our Services</h3>
+<a href="#services">Web Development</a>
+<a href="#services">UI/UX Design</a>
+<a href="#services">Branding</a>
+<a href="#services">Digital Marketing</a>
+</div>
+
+<div class="footer-links">
+<h3>Contact</h3>
+<a href="#contact">Start a Project</a>
+<a href="mailto:hello@creativex.com">Email Us</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 CreativeX. All Rights Reserved.
+</div>
+
+</footer>
+
+
+<!-- CONTACT POPUP -->
+
+<div class="modal" id="contactModal">
+
+<div class="modal-box">
+
+<span class="close" onclick="closeModal()">×</span>
+
+<h2>START A PROJECT</h2>
+
+<form id="contactForm" onsubmit="submitForm(event)">
+
+<input type="text" id="userName" placeholder="Your Name" required>
+
+<input type="email" id="userEmail" placeholder="Your Email" required>
+
+<select id="service" required>
+<option value="">Select a Service</option>
+<option>Web Development</option>
+<option>UI/UX Design</option>
+<option>Branding</option>
+<option>Digital Marketing</option>
+</select>
+
+<textarea id="message" placeholder="Tell us about your project..." required></textarea>
+
+<button class="btn-primary" type="submit">Send Message ↗</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+
+document.getElementById("navbar").classList.toggle("open");
+
+}
+
+
+/* CLOSE MOBILE MENU ON LINK CLICK */
+
+document.querySelectorAll("nav a").forEach(function(link){
+
+link.addEventListener("click",function(){
+
+document.getElementById("navbar").classList.remove("open");
+
+});
+
+});
+
+
+/* PORTFOLIO FILTER */
+
+function filterProjects(category,button){
+
+let projects=document.querySelectorAll(".project");
+
+let buttons=document.querySelectorAll(".filter-btn");
+
+buttons.forEach(function(btn){
+
+btn.classList.remove("active");
+
+});
+
+button.classList.add("active");
+
+projects.forEach(function(project){
+
+let projectCategory=project.dataset.category;
+
+if(category==="all" || projectCategory===category){
+
+project.classList.remove("hide");
+
+}else{
+
+project.classList.add("hide");
+
+}
+
+});
+
+}
+
+
+/* MODAL OPEN */
+
+function openModal(){
+
+document.getElementById("contactModal").classList.add("show");
+
+}
+
+
+/* MODAL CLOSE */
+
+function closeModal(){
+
+document.getElementById("contactModal").classList.remove("show");
+
+}
+
+
+/* CONTACT FORM */
+
+function submitForm(event){
+
+event.preventDefault();
+
+let name=document.getElementById("userName").value;
+
+let email=document.getElementById("userEmail").value;
+
+let service=document.getElementById("service").value;
+
+let message=document.getElementById("message").value;
+
+if(name.trim()==="" || email.trim()==="" || service==="" || message.trim()===""){
+
+alert("Please fill all the fields!");
+
+return;
+
+}
+
+alert("Thank you "+name+"! Your "+service+" enquiry has been received.");
+
+document.getElementById("contactForm").reset();
+
+closeModal();
+
+}
+
+
+/* CLOSE MODAL OUTSIDE CLICK */
+
+document.getElementById("contactModal").addEventListener("click",function(event){
+
+if(event.target===this){
+
+closeModal();
+
+}
+
+});
+
+
+/* TESTIMONIAL SLIDER */
+
+let reviews=[
+
+{
+text:"CreativeX completely transformed our online presence. Their designs are modern, professional and beautiful.",
+name:"Rahul Sharma",
+role:"Business Owner"
+},
+
+{
+text:"The team understood our vision perfectly and delivered an amazing website. Highly recommended!",
+name:"Priya Verma",
+role:"Startup Founder"
+},
+
+{
+text:"Professional service, creative thinking and excellent design quality. A great experience working with them.",
+name:"Aman Gupta",
+role:"Marketing Manager"
+}
+
+];
+
+let currentReview=0;
+
+function changeReview(direction){
+
+currentReview=currentReview+direction;
+
+if(currentReview>=reviews.length){
+
+currentReview=0;
+
+}
+
+if(currentReview<0){
+
+currentReview=reviews.length-1;
+
+}
+
+let review=reviews[currentReview];
+
+document.getElementById("reviewText").innerText='"'+review.text+'"';
+
+document.getElementById("reviewName").innerText=review.name;
+
+document.getElementById("reviewRole").innerText=review.role;
+
+}
+
+
+/* SCROLL REVEAL */
+
+let observer=new IntersectionObserver(function(entries){
+
+entries.forEach(function(entry){
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("visible");
+
+}
+
+});
+
+},{threshold:0.15});
+
+document.querySelectorAll(".reveal").forEach(function(element){
+
+observer.observe(element);
+
+});
+
+
+/* ANIMATED COUNTERS */
+
+let counterObserver=new IntersectionObserver(function(entries){
+
+entries.forEach(function(entry){
+
+if(entry.isIntersecting){
+
+let counter=entry.target;
+
+if(counter.dataset.started==="true") return;
+
+counter.dataset.started="true";
+
+let target=Number(counter.dataset.target);
+
+let count=0;
+
+let increment=Math.max(1,Math.ceil(target/80));
+
+let timer=setInterval(function(){
+
+count+=increment;
+
+if(count>=target){
+
+count=target;
+
+clearInterval(timer);
+
+}
+
+counter.innerText=count+"+";
+
+},25);
+
+counterObserver.unobserve(counter);
+
+}
+
+});
+
+},{threshold:0.5});
+
+
+document.querySelectorAll(".counter").forEach(function(counter){
+
+counterObserver.observe(counter);
+
+});
+
+
+/* ACTIVE NAVIGATION */
+
+let pageSections=document.querySelectorAll("section[id]");
+
+window.addEventListener("scroll",function(){
+
+let current="home";
+
+pageSections.forEach(function(section){
+
+if(window.scrollY>=section.offsetTop-180){
+
+current=section.id;
+
+}
+
+});
+
+document.querySelectorAll("nav a").forEach(function(link){
+
+link.classList.remove("active");
+
+if(link.getAttribute("href")==="#"+current){
+
+link.classList.add("active");
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
